@@ -1,8 +1,14 @@
 # HR Academy
 
-Azərbaycan dilində Əmək Məcəlləsini öyrənmək üçün mobil uyğunluqlu tədris platforması. Phase 1 layihənin texniki təməlini təqdim edir.
+Azərbaycan dilində Əmək Məcəlləsini öyrənmək üçün mobil uyğunluqlu tədris platforması. Phase 2 oxu, dinləmə və məşq interfeyslərini təqdim edir.
 
 [GitHub Pages](https://azar790.github.io/hr-academy/)
+
+## İnterfeys
+
+Masaüstündə yığıla bilən yan panel, mobil cihazlarda isə alt naviqasiya və Daha çox menyusu var. Açıq, tünd və sistem temaları, oxu ölçüsü, gündəlik hədəf, audio sürəti və animasiya seçimi cihazda saxlanılır.
+
+Oxu və audio ekranları məzmun əlavə olunana qədər önbaxış göstərir. Nümunə test, imtahan və flashcard sualları tətbiqin istifadəsi haqqındadır. Nümunə nəticələri öyrənmə statistikasına yazılmır.
 
 ## Lokal işə salma
 

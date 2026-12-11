@@ -2,7 +2,9 @@
 
 ## Tətbiq
 
-React, Vite və strict TypeScript ilə statik SPA. `src/App.tsx` HashRouter vasitəsilə ana səhifəni, əsas bölmə marşrutlarını, tənzimləmələri və tapılmayan səhifəni göstərir. Tailwind CSS rəng tokenlərini və responsive layout-u təmin edir. Lucide ikonları və shadcn/ui üslubunda lokal düymə istifadə olunur. Görünüş seçimi LocalStorage-də saxlanılır və ilkin seçim sistemə uyğundur.
+React, Vite və strict TypeScript ilə statik SPA. `src/App.tsx` HashRouter marşrutlarını, yığıla bilən masaüstü paneli, mobil alt naviqasiyanı və qlobal pleyer önbaxışını idarə edir. `src/pages/` öyrənmə və məşq ekranlarını saxlayır. `src/components/ui/` daxilində düymə, forma, səth, boş vəziyyət, progress və native dialog komponentləri var. Semantik rənglər və responsive qaydalar `src/index.css`-dədir.
+
+Görünüş, oxu ölçüsü, gündəlik hədəf, audio sürəti və animasiya seçimi `src/preferences.ts` vasitəsilə LocalStorage-də saxlanılır. Sistem teması və azaldılmış animasiya brauzer seçimlərinə uyğunlaşır. Quiz, imtahan və flashcard nümunələri keçici React state istifadə edir və öyrənmə tarixçəsinə qoşulmur. Audio pleyerin deaktiv idarəetmələri gələcək HTML5 Audio inteqrasiyasının yerini göstərir.
 
 ## Məzmun
 

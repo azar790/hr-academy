@@ -1,133 +1,162 @@
-import { BookOpen, GraduationCap, Headphones, Settings } from 'lucide-react'
-import { useState } from 'react'
-import { HashRouter, Link, NavLink, Route, Routes } from 'react-router-dom'
+import { BookOpen, Bookmark, ChartNoAxesColumn, CircleHelp, ClipboardList, Ellipsis, Headphones, House, Layers, PanelLeftClose, PanelLeftOpen, Settings, SunMoon } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { HashRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { Button } from './components/ui/button'
+import { Modal, PageHeading, Tooltip } from './components/ui/primitives'
+import { useInstallPrompt, usePreference } from './preferences'
+import { Audio, AudioPreview, Home, Library, Preferences, Reader, Saved, Statistics } from './pages/learning'
+import { Exam, Flashcards, Quiz } from './pages/practice'
 
-const modules = [
-  { path: '/', label: 'Ana səhifə', icon: GraduationCap },
-  { path: '/emek-mecellesi', label: 'Əmək Məcəlləsi', icon: BookOpen },
-  { path: '/audio', label: 'Audio dərslər', icon: Headphones },
-  { path: '/testler', label: 'Quiz və testlər', icon: GraduationCap },
-  { path: '/tenzimlemeler', label: 'Tənzimləmələr', icon: Settings },
+const paths = {
+  home: '/', library: '/emek-mecellesi', audio: '/audio', quiz: '/testler',
+  exam: '/imtahan', flashcards: '/flashcards', saved: '/secilmisler',
+  stats: '/statistikam', settings: '/tenzimlemeler',
+}
+
+const navigation = [
+  { path: paths.home, label: 'Ana səhifə', short: 'Ana səhifə', icon: House },
+  { path: paths.library, label: 'Əmək Məcəlləsi', short: 'Maddələr', icon: BookOpen },
+  { path: paths.audio, label: 'Audio dərslər', short: 'Audio', icon: Headphones },
+  { path: paths.quiz, label: 'Quiz və testlər', short: 'Testlər', icon: CircleHelp },
+  { path: paths.exam, label: 'İmtahan', icon: ClipboardList },
+  { path: paths.flashcards, label: 'Flashcards', icon: Layers },
+  { path: paths.saved, label: 'Seçilmişlər', icon: Bookmark },
+  { path: paths.stats, label: 'Statistikam', icon: ChartNoAxesColumn },
+  { path: paths.settings, label: 'Tənzimləmələr', icon: Settings },
 ]
 
-type Theme = 'system' | 'light' | 'dark'
-const themeKey = 'hr-academy:theme'
-const systemTheme = matchMedia('(prefers-color-scheme: dark)')
-function readTheme() {
-  try {
-    return localStorage.getItem(themeKey)
-  } catch {
-    return null
-  }
-}
-
-const savedTheme = readTheme()
-let theme: Theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'system'
-
-function applyTheme() {
-  document.documentElement.dataset.theme = theme === 'system'
-    ? (systemTheme.matches ? 'dark' : 'light')
-    : theme
-}
-
-applyTheme()
-systemTheme.addEventListener('change', applyTheme)
-
-function ThemeSettings() {
-  const [choice, setChoice] = useState(theme)
-  return (
-    <>
-      <h1 className="text-3xl font-semibold">Tənzimləmələr</h1>
-      <label className="mt-6 flex flex-wrap items-center gap-3">
-        Görünüş
-        <select
-          className="min-h-11 rounded-md border border-border bg-surface px-3"
-          value={choice}
-          onChange={(event) => {
-            theme = event.currentTarget.value as Theme
-            try {
-              localStorage.setItem(themeKey, theme)
-            } catch {
-              // The current tab can still change theme when storage is unavailable.
-            }
-            setChoice(theme)
-            applyTheme()
-          }}
-        >
-          <option value="system">Sistemə uyğun</option>
-          <option value="light">Açıq</option>
-          <option value="dark">Tünd</option>
-        </select>
-      </label>
-    </>
+function NavigationLinks({ items, mobile = false, onClick }: {
+  items: typeof navigation; mobile?: boolean; onClick?: () => void
+}) {
+  return items.map(({ path, label, short, icon: Icon }) =>
+    <NavLink key={path} to={path} end={path === '/'} className="nav-link" onClick={onClick} title={label}>
+      <Icon size={20} aria-hidden="true" /><span>{mobile ? short ?? label : label}</span>
+    </NavLink>,
   )
 }
 
 function UpdateNotice() {
   const { needRefresh: [available], updateServiceWorker } = useRegisterSW()
-  if (!available) return null
+  return available && <div className="update-notice">
+    <span role="status">Yeni versiya hazırdır.</span>
+    <Button onClick={() => void updateServiceWorker(true)}>Yenilə</Button>
+  </div>
+}
 
-  return (
-    <div className="mb-6 flex flex-wrap items-center gap-3 rounded-md border border-border bg-surface p-3">
-      <span role="status">Yeni versiya hazırdır.</span>
-      <Button onClick={() => void updateServiceWorker(true)}>Yenilə</Button>
+function Shell() {
+  const [collapsed, setCollapsed] = useState(false)
+  const [more, setMore] = useState(false)
+  const [theme, setTheme] = usePreference('theme', 'system')
+  const [motion, setMotion] = usePreference('motion', 'system')
+  const [size, setSize] = usePreference('reading-size', 'normal')
+  const [goal, setGoal] = usePreference('daily-goal', '15')
+  const [speed, setSpeed] = usePreference('audio-speed', '1')
+  const [audioPreview, setAudioPreview] = useState(false)
+  const [playerOpen, setPlayerOpen] = useState(false)
+  const install = useInstallPrompt()
+  const { pathname } = useLocation()
+  const previousPath = useRef(pathname)
+
+  useEffect(() => {
+    const media = matchMedia('(prefers-color-scheme: dark)')
+    const apply = () => {
+      document.documentElement.dataset.theme = theme === 'dark' || (theme === 'system' && media.matches) ? 'dark' : 'light'
+    }
+    apply()
+    media.addEventListener('change', apply)
+    return () => media.removeEventListener('change', apply)
+  }, [theme])
+
+  useEffect(() => {
+    document.documentElement.dataset.motion = motion
+    document.documentElement.dataset.readingSize = size
+  }, [motion, size])
+
+  useEffect(() => {
+    const entry = navigation.find(({ path }) => path === pathname)
+    document.title = entry?.path === '/' || !entry ? 'HR Academy' : entry.label + ' | HR Academy'
+    if (previousPath.current === pathname) return
+    previousPath.current = pathname
+    if (window.scrollY) window.scrollTo(0, 0)
+    const frame = requestAnimationFrame(() => document.getElementById('main')?.focus({ preventScroll: true }))
+    return () => cancelAnimationFrame(frame)
+  }, [pathname])
+
+  const brand = <Link className="brand" to="/" aria-label="HR Academy">
+    <span className="brand-mark"><BookOpen size={21} aria-hidden="true" /></span><strong>HR Academy</strong>
+  </Link>
+  const miniPlayer = audioPreview && <div className="mini-player">
+    <div><strong>Audio pleyer</strong><small>Dərs seçilməyib</small></div>
+    <Button onClick={() => setPlayerOpen(true)}>Aç</Button>
+    <Button aria-label="Mini pleyeri bağla" onClick={() => setAudioPreview(false)}>Bağla</Button>
+  </div>
+
+  return <div className={'shell' + (collapsed ? ' collapsed' : '')}>
+    <a className="skip-link" href="#main" onClick={(event) => {
+      event.preventDefault()
+      document.getElementById('main')?.focus()
+    }}>Əsas məzmuna keç</a>
+    <header className="mobile-header">{brand}</header>
+    <aside className="sidebar">
+      <div className="side-header">{brand}</div>
+      <nav aria-label="Əsas menyu" className="side-nav"><NavigationLinks items={navigation.slice(0, 8)} /></nav>
+      <div className="side-footer">
+        <nav aria-label="Tənzimləmə menyusu"><NavigationLinks items={navigation.slice(8)} /></nav>
+        <label className="nav-link theme-control" title="Tema seçimi">
+          <SunMoon size={20} aria-hidden="true" />
+          <select aria-label="Tema seçimi" value={theme} onChange={(event) => setTheme(event.target.value)}>
+            <option value="system">Sistem teması</option><option value="light">Açıq tema</option><option value="dark">Tünd tema</option>
+          </select>
+        </label>
+        <Tooltip label={collapsed ? 'Menyunu genişləndir' : 'Menyunu yığ'}>
+          <Button className="collapse-control" aria-label={collapsed ? 'Menyunu genişləndir' : 'Menyunu yığ'} aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}>
+            {collapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}
+            <span>Menyunu yığ</span>
+          </Button>
+        </Tooltip>
+      </div>
+    </aside>
+    <main id="main" tabIndex={-1}>
+      <UpdateNotice />
+      <div className="route-content" key={pathname}>
+        <Routes>
+          <Route index element={<Home goal={goal} />} />
+          <Route path={paths.library} element={<Library />} />
+          <Route path={paths.library + '/oxu'} element={<Reader size={size} setSize={setSize} />} />
+          <Route path={paths.audio} element={<Audio speed={speed} openPreview={() => {
+            setAudioPreview(true)
+            setPlayerOpen(true)
+          }} />} />
+          <Route path={paths.quiz} element={<Quiz />} />
+          <Route path={paths.quiz + '/secilmis-numune'} element={<Quiz />} />
+          <Route path={paths.exam} element={<Exam />} />
+          <Route path={paths.exam + '/numune'} element={<Exam />} />
+          <Route path={paths.flashcards} element={<Flashcards />} />
+          <Route path={paths.saved} element={<Saved />} />
+          <Route path={paths.stats} element={<Statistics />} />
+          <Route path={paths.settings} element={<Preferences {...{ theme, setTheme, size, setSize, goal, setGoal, speed, setSpeed, motion, setMotion, install }} />} />
+          <Route path="*" element={<><PageHeading title="Səhifə tapılmadı">Bu ünvan mövcud deyil.</PageHeading><Link className="button" to="/">Ana səhifəyə qayıt</Link></>} />
+        </Routes>
+      </div>
+    </main>
+    <div className="mobile-dock">
+      {miniPlayer}
+      <nav className="bottom-nav" aria-label="Mobil menyu">
+        <NavigationLinks items={navigation.slice(0, 4)} mobile />
+        <button className="nav-link" type="button" aria-haspopup="dialog" aria-expanded={more} aria-current={navigation.slice(4).some(({ path }) => pathname.startsWith(path)) ? 'true' : undefined} onClick={() => setMore(true)}>
+          <Ellipsis size={20} aria-hidden="true" /><span>Daha çox</span>
+        </button>
+      </nav>
     </div>
-  )
+    {audioPreview && <div className="desktop-mini">{miniPlayer}</div>}
+    {playerOpen && <AudioPreview speed={speed} onClose={() => setPlayerOpen(false)} />}
+    {more && <Modal title="Daha çox" onClose={() => setMore(false)}>
+      <nav className="more-links" aria-label="Digər bölmələr"><NavigationLinks items={navigation.slice(4)} onClick={() => setMore(false)} /></nav>
+    </Modal>}
+  </div>
 }
 
 export default function App() {
-  return (
-    <HashRouter>
-      <a href="#main" onClick={(event) => {
-        event.preventDefault()
-        document.getElementById('main')?.focus()
-      }} className="sr-only focus:not-sr-only">Əsas məzmuna keç</a>
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-5xl px-4 py-4 sm:px-6">
-          <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-lg font-semibold">
-            <BookOpen className="size-5 text-accent" aria-hidden="true" />
-            HR Academy
-          </Link>
-          <nav aria-label="Əsas menyu" className="mt-2 flex flex-wrap gap-1">
-            {modules.map(({ path, label, icon: Icon }) => (
-              <NavLink key={path} to={path} end className="inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-sm text-muted hover:bg-background aria-[current=page]:bg-background aria-[current=page]:font-semibold aria-[current=page]:text-accent">
-                <Icon className="size-4" aria-hidden="true" />
-                {label}
-              </NavLink>
-            ))}
-          </nav>
-        </div>
-      </header>
-      <main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-        <UpdateNotice />
-        <Routes>
-          <Route index element={
-            <>
-              <h1 className="text-3xl font-semibold">Ana səhifə</h1>
-              <p className="mt-3 max-w-prose leading-relaxed text-muted">
-                Əmək Məcəlləsini öyrənmək üçün tədris platforması. Dərs materialları, audio dərslər və testlər mərhələli şəkildə əlavə olunacaq.
-              </p>
-            </>
-          } />
-          {modules.slice(1, -1).map(({ path, label }) => (
-            <Route key={path} path={path} element={
-              <>
-                <h1 className="text-3xl font-semibold">{label}</h1>
-                <p className="mt-3 text-muted">Bu bölmənin materialları növbəti mərhələlərdə əlavə olunacaq.</p>
-              </>
-            } />
-          ))}
-          <Route path="/tenzimlemeler" element={<ThemeSettings />} />
-          <Route path="*" element={
-            <>
-              <h1 className="text-3xl font-semibold">Səhifə tapılmadı</h1>
-              <Link to="/" className="mt-3 inline-flex min-h-11 items-center text-accent underline">Ana səhifəyə qayıt</Link>
-            </>
-          } />
-        </Routes>
-      </main>
-    </HashRouter>
-  )
+  return <HashRouter><Shell /></HashRouter>
 }
