@@ -1,0 +1,13 @@
+# Yol xəritəsi
+
+| Mərhələ | Nəticə |
+| --- | --- |
+| Phase 1 — Project Foundation | Lokal tətbiq skeleti, məlumat modelləri, PWA təməli və GitHub Pages.* |
+| Phase 2 — UI/UX Design | Əsas ekranların və mobil naviqasiyanın dizaynı. |
+| Phase 3 — Labor Code Integration | Rəsmi mənbədən seçilmiş maddələr və ayrıca tədris izahları. |
+| Phase 4 — Audio Academy | Statik MP3, HTML5 Audio pleyeri, Media Session və dinləmə mövqeyi. |
+| Phase 5 — Quiz & Exam System | Maddə və mövzu testləri, qarışıq test, imtahan, situasiyalar və hüquqi əsaslandırma. |
+| Phase 6 — Learning & Progress System | Flashcards, seçilmiş maddələr, səhvlərin təkrarı, spaced repetition və statistika. |
+| Phase 7 — PWA & Final Optimization | Seçilmiş audio dərslərin offline istifadəsi və yekun optimizasiya. |
+
+* Phase 1 üçün tamamlanma meyarlarına uğurlu ilk dərc və canlı sayt yoxlaması daxildir.

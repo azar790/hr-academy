@@ -1,0 +1,23 @@
+# Arxitektura
+
+## Tətbiq
+
+React, Vite və strict TypeScript ilə statik SPA. `src/App.tsx` HashRouter vasitəsilə ana səhifəni, əsas bölmə marşrutlarını, tənzimləmələri və tapılmayan səhifəni göstərir. Tailwind CSS rəng tokenlərini və responsive layout-u təmin edir. Lucide ikonları və shadcn/ui üslubunda lokal düymə istifadə olunur. Görünüş seçimi LocalStorage-də saxlanılır və ilkin seçim sistemə uyğundur.
+
+## Məzmun
+
+`src/content/models.ts` versiyalanmış JSON kataloqu üçün müqavilədir. Maddə və bənd nömrələri sətir kimi saxlanılır. Bənd ağacının hər səviyyəsi orijinal mətni və ayrıca izahı daşıya bilər. Rəsmi mətn, izah, HR nümunələri və tədris qeydləri ayrı sahələrdir. Quiz cavabları maddə nömrəsinə və bənd yoluna istinad edə bilər. Tarix sahələri üçün ISO 8601 formatı istifadə edilməlidir.
+
+Statik JSON, MP3 və digər fayllar `public/` altında yerləşdirilə bilər. Kataloqdakı fayl yolları `audio/ders.mp3` kimi baza yoluna nisbi saxlanılır. İstehlakçı URL yaradarkən `import.meta.env.BASE_URL` prefiksindən istifadə edir. Rəsmi mənbələr tam HTTPS URL kimi saxlanılır.
+
+## Lokal irəliləyiş və audio
+
+`src/content/progress.ts` dinləmə mövqeyi, seçilmiş maddələr, quiz cəhdləri və təkrar cədvəli üçün məlumat modelidir. Gələcək mərhələdə artan tarixçə üçün IndexedDB istifadə edilə bilər. Tətbiq vəziyyəti paylaşıldıqda Zustand nəzərdən keçiriləcək.
+
+Hər maddə orijinal mətn və müəllim izahı üçün ayrı audio dərslər daşıya bilər. HTML5 Audio pleyeri üçün əvvəlki və növbəti dərs, 10–15 saniyəlik keçid, sürət seçimi, mövqe bərpası və ardıcıl dinləmə nəzərdə tutulur. Media Session API dəstəyi olan cihazlarda kilid ekranı idarəetmələri həmin pleyerə qoşulacaq.
+
+## PWA və dərc
+
+Vite PWA manifest və Workbox service worker yaradır. Manifestin nisbi başlanğıc ünvanı və scope-u GitHub Pages layihə yolunda həll olunur. Workbox faylları məzmun reviziyaları ilə precache edir və köhnə cache-ləri təmizləyir. İstifadəçi yeni versiya bildirişindən yeniləməni işə sala bilər. MP3 precache qaydasına daxil deyil. Gələcəkdə seçilmiş audio dərslər ayrıca saxlanacaq.
+
+Hash marşrutları serverə göndərilmir. Buna görə bölmə ünvanı yeniləndikdə GitHub Pages eyni tətbiq girişini qaytarır. GitHub Actions yoxlamalardan keçən quruluşu `dist/` qovluğundan dərc edir.
