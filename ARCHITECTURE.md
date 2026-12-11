@@ -12,6 +12,10 @@ Görünüş, oxu ölçüsü, gündəlik hədəf, audio sürəti və animasiya se
 
 Statik JSON, MP3 və digər fayllar `public/` altında yerləşdirilə bilər. Kataloqdakı fayl yolları `audio/ders.mp3` kimi baza yoluna nisbi saxlanılır. İstehlakçı URL yaradarkən `import.meta.env.BASE_URL` prefiksindən istifadə edir. Rəsmi mənbələr tam HTTPS URL kimi saxlanılır.
 
+Rəsmi mənbə importu `scripts/content.mjs` vasitəsilə işləyir. Bölmə və fəsil indeksi, fəsillər üzrə mətn, əlavələr və redaksiya qeydləri ayrı JSON fayllarıdır. Brauzer sənədin məhdud element ağacını React ilə render edir. Mənbənin keçidləri, cədvəlləri və üstündən xətt çəkilmiş fraqmentləri qorunur. Məzmun manifestində yoxlama tarixi, versiya və checksum-lar saxlanılır.
+
+`src/content/legislation.tsx` ilkin proqramı `default-curriculum.json` faylından hesablayır. Fərdi seçimə keçildikdə aktiv maddələrin identifikatorları ayrıca versiyalanmış LocalStorage qeydində saxlanılır. Oxunmuş vəziyyət, əlfəcinlər və mövqe ayrıca oxu tarixçəsində qalır. Gələcək material seçiciləri aktiv maddə identifikatorunu və mənbə checksum-unu birlikdə yoxlayır.
+
 ## Lokal irəliləyiş və audio
 
 `src/content/progress.ts` dinləmə mövqeyi, seçilmiş maddələr, quiz cəhdləri və təkrar cədvəli üçün məlumat modelidir. Gələcək mərhələdə artan tarixçə üçün IndexedDB istifadə edilə bilər. Tətbiq vəziyyəti paylaşıldıqda Zustand nəzərdən keçiriləcək.

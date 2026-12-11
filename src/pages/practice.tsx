@@ -2,7 +2,8 @@ import { ArrowLeft, ArrowRight, Check, Flag, RotateCcw, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Button } from '../components/ui/button'
-import { Badge, Card, EmptyState, Modal, PageHeading, Progress, Tabs } from '../components/ui/primitives'
+import { Badge, Card, Modal, PageHeading, Progress, Tabs } from '../components/ui/primitives'
+import { CurriculumMaterials } from '../components/curriculum-materials'
 
 const questions = [
   { prompt: 'Sonradan oxumaq istədiyiniz materialı haradan tapa bilərsiniz?', options: ['Seçilmişlər', 'Tənzimləmələr', 'İmtahan'], correct: 0, explanation: 'Seçilmişlər bölməsi saxladığınız materialları bir yerdə göstərir.' },
@@ -20,7 +21,7 @@ export function Quiz() {
     <PageHeading title="Quiz və testlər">Mövzunu seçin və öyrəndiklərinizi yoxlayın.</PageHeading>
     <Card>
       <Tabs items={quizModes} value={mode} onChange={setMode}>
-        <EmptyState title={mode + ' testlər əlavə edilməyib'}>Tətbiqlə bağlı nümunə ilə sual, cavab izahı və nəticə ekranlarına baxa bilərsiniz.</EmptyState>
+        <CurriculumMaterials kind="quiz" title={mode + ' testlər əlavə edilməyib'}>Tətbiqlə bağlı nümunə ilə sual, cavab izahı və nəticə ekranlarına baxa bilərsiniz.</CurriculumMaterials>
       </Tabs>
       <Link className="button primary spaced" to="/testler/secilmis-numune">Nümunə testi aç <ArrowRight size={18} /></Link>
     </Card>
@@ -37,6 +38,7 @@ export function Exam() {
       ? <PracticeSession key={search} exam />
       : <Card><h2>Nümunə imtahanın parametrləri</h2>
         <p>Suallar tətbiqin istifadəsi haqqındadır. Nəticə statistikaya əlavə olunmur.</p>
+        <CurriculumMaterials kind="quiz" title="Hüquqi imtahan bankı əlavə edilməyib">Hüquqi imtahanlar aktiv maddələrdən qurulacaq.</CurriculumMaterials>
         <div className="reader-toolbar">
           <label>Sual sayı <select className="control" value={count} onChange={(event) => setCount(event.target.value)}>
             <option value="2">2 sual</option><option value="3">3 sual</option>
@@ -174,7 +176,7 @@ export function Flashcards() {
     <PageHeading title="Flashcards">Qısa kartlarla öyrəndiklərinizi təkrar edin.</PageHeading>
     <Card className="practice">
       {!started ? <>
-        <EmptyState title="Öyrənmə kartları əlavə edilməyib">Nümunə kartlar tətbiqlə tanışlıq üçündür.</EmptyState>
+        <CurriculumMaterials kind="flashcards" title="Öyrənmə kartları əlavə edilməyib">Nümunə kartlar tətbiqlə tanışlıq üçündür.</CurriculumMaterials>
         <Button className="primary spaced" onClick={reset}>Nümunə kartlara bax</Button>
       </> : <>
         <Badge>Nümunə</Badge>

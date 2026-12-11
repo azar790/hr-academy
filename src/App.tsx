@@ -1,11 +1,13 @@
 import { BookOpen, Bookmark, ChartNoAxesColumn, CircleHelp, ClipboardList, Ellipsis, Headphones, House, Layers, PanelLeftClose, PanelLeftOpen, Settings, SunMoon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { HashRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { HashRouter, Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { Button } from './components/ui/button'
 import { Modal, PageHeading, Tooltip } from './components/ui/primitives'
 import { useInstallPrompt, usePreference } from './preferences'
-import { Audio, AudioPreview, Home, Library, Preferences, Reader, Saved, Statistics } from './pages/learning'
+import { Audio, AudioPreview, Home, Preferences, Saved, Statistics } from './pages/learning'
+import { ArticleLibrary, ArticleReader, Curriculum, SupplementReader } from './pages/legislation'
+import { LegislationProvider } from './content/legislation'
 import { Exam, Flashcards, Quiz } from './pages/practice'
 
 const paths = {
@@ -122,8 +124,10 @@ function Shell() {
       <div className="route-content" key={pathname}>
         <Routes>
           <Route index element={<Home goal={goal} />} />
-          <Route path={paths.library} element={<Library />} />
-          <Route path={paths.library + '/oxu'} element={<Reader size={size} setSize={setSize} />} />
+          <Route path={paths.library} element={<ArticleLibrary />} />
+          <Route path={paths.library + '/oxu'} element={<Navigate to={paths.library} replace />} />
+          <Route path={paths.library + '/madde/:number'} element={<ArticleReader size={size} setSize={setSize} />} />
+          <Route path={paths.library + '/sened'} element={<SupplementReader />} />
           <Route path={paths.audio} element={<Audio speed={speed} openPreview={() => {
             setAudioPreview(true)
             setPlayerOpen(true)
@@ -136,6 +140,7 @@ function Shell() {
           <Route path={paths.saved} element={<Saved />} />
           <Route path={paths.stats} element={<Statistics />} />
           <Route path={paths.settings} element={<Preferences {...{ theme, setTheme, size, setSize, goal, setGoal, speed, setSpeed, motion, setMotion, install }} />} />
+          <Route path={paths.settings + '/tedris-proqrami'} element={<Curriculum />} />
           <Route path="*" element={<><PageHeading title="Səhifə tapılmadı">Bu ünvan mövcud deyil.</PageHeading><Link className="button" to="/">Ana səhifəyə qayıt</Link></>} />
         </Routes>
       </div>
@@ -158,5 +163,5 @@ function Shell() {
 }
 
 export default function App() {
-  return <HashRouter><Shell /></HashRouter>
+  return <HashRouter><LegislationProvider><Shell /></LegislationProvider></HashRouter>
 }

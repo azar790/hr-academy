@@ -1,6 +1,9 @@
 export interface LegalReference {
   articleNumber: string
   provisionPath?: string[]
+  articleId?: string
+  clauseId?: string
+  sourceVersion?: string
 }
 
 export interface LegalProvision {

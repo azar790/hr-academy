@@ -1,6 +1,6 @@
 # HR Academy
 
-Azərbaycan dilində Əmək Məcəlləsini öyrənmək üçün mobil uyğunluqlu tədris platforması. Phase 2 oxu, dinləmə və məşq interfeyslərini təqdim edir.
+Azərbaycan dilində Əmək Məcəlləsini öyrənmək üçün mobil uyğunluqlu tədris platforması. Phase 3 rəsmi Əmək Məcəlləsi bazasını və fərdi tədris proqramını təqdim edir.
 
 [GitHub Pages](https://azar790.github.io/hr-academy/)
 
@@ -8,7 +8,7 @@ Azərbaycan dilində Əmək Məcəlləsini öyrənmək üçün mobil uyğunluqlu
 
 Masaüstündə yığıla bilən yan panel, mobil cihazlarda isə alt naviqasiya və Daha çox menyusu var. Açıq, tünd və sistem temaları, oxu ölçüsü, gündəlik hədəf, audio sürəti və animasiya seçimi cihazda saxlanılır.
 
-Oxu və audio ekranları məzmun əlavə olunana qədər önbaxış göstərir. Nümunə test, imtahan və flashcard sualları tətbiqin istifadəsi haqqındadır. Nümunə nəticələri öyrənmə statistikasına yazılmır.
+Tənzimləmələrdən Tədris proqramını açaraq bütöv fəsilləri və ya ayrıca maddələri seçin. Audio pleyer hazırda önbaxışdır. Nümunə test, imtahan və flashcard sualları tətbiqin istifadəsi haqqındadır. Nümunə nəticələri öyrənmə statistikasına yazılmır.
 
 ## Lokal işə salma
 
@@ -31,6 +31,14 @@ npm run preview
 ```
 
 PWA və offline davranışı yoxlamaq üçün preview ünvanını açın. Service worker aktivləşdikdən sonra internet bağlantısını kəsib səhifəni yeniləyin. HTTPS və ya localhost service worker üçün tələb olunur.
+
+## Hüquqi məzmunu yeniləmək
+
+Rəsmi sənədi endirmək üçün bir dəfə `npx playwright install chromium` işlədin. `npm run content:import` rəsmi səhifənin brauzerdə yüklədiyi sənədi oxuyur. Artıq saxlanılmış rəsmi HTML ilə işləmək üçün `npm run content:import -- <source.html>` istifadə edilə bilər.
+
+Import nəticəsi `.content-staging/` qovluğuna yazılır. `npm run content:diff` yeni, çıxarılmış və dəyişmiş maddələri bildirir. Mənbənin redaksiya qeydlərini və hüquqi qüvvə tarixlərini yoxlayıb təsdiqlənən JSON fayllarını `public/legislation/` altına köçürün. `npm run content:validate -- <source.html>` təsdiqlənmiş JSON fayllarını rəsmi HTML ilə blok-blok müqayisə edir. CI şəbəkədən asılı olmadan inventarı, checksum-ları və transkriptləri yoxlayır.
+
+Tədris mətninin `sourceChecksum` dəyəri maddənin redaksiyasına bağlanır. Maddə dəyişdikdə köhnə izah gizlənir. `node scripts/prepare-study.mjs` yalnız tədris mətnləri yeni redaksiyaya qarşı yenidən nəzərdən keçirildikdən sonra çalışdırılmalıdır. Nəticəni yoxlayıb `study.json` faylını köçürün. Mətn transkriptləri ayrıca saxlanılır.
 
 ## Dərc etmə
 

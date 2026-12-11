@@ -1,0 +1,51 @@
+{
+  "2": {
+    "1": "Əhatə dairəsi əsas əmək münasibətindən törəyən bəzi münasibətlərə də uzanır. Məsələ işçi ilə işəgötürən arasındakı müqavilədən kənara çıxırsa, onun əmək münasibəti ilə əlaqəsini müəyyən edin.",
+    "2": "Məcəllə minimum həddi müəyyən edir. Faktiki təminatı qiymətləndirərkən konkret normanı və müqavilədə göstərilən şərti qarşılaşdırın.",
+    "3": "Prinsipləri qərarın əsaslandırılmasında istifadə edin. Xüsusilə münasibətin hüquqi formasını seçərkən əmək münasibətini mülki müqavilə kimi rəsmiləşdirməmək tələbini nəzərə alın."
+  },
+  "8": {
+    "1": "Əvvəlcə xüsusi maddənin müddəti hansı vahidlə müəyyən etdiyini tapın. İş günü ilə təqvim günü eyni ölçü deyil.",
+    "2": "Vaxtı başladan tarixi ayrıca qeyd edin. Bu hissənin qaydasında müddət həmin tarixin ertəsi günündən hesablanır.",
+    "3": "Təqvim həftələri və günləri ilə hesabda istirahət günlərini siyahıdan çıxarmayın. İl, ay və həftə vahidlərinə aid bitmə qaydasını ayrıca yoxlayın.",
+    "4": "Hesablanan son gün qeyri-iş günüdürsə, ondan sonrakı ən yaxın iş gününü müəyyən edin."
+  },
+  "42": {
+    "1": "Müqavilə könüllü razılaşma ilə qurulur. İmzadan əvvəl tərəfin azad iradəsinin mövcudluğu əsasdır.",
+    "2": "Sənəddə işəgötürəni və işçini düzgün müəyyən edin. Nümayəndənin imza səlahiyyəti tərəfin kimliyini dəyişmir.",
+    "3": "İşçi üçün yaş həddini və fəaliyyət qabiliyyəti şərtini ayrı yoxlayın. Yetkinlik yaşına çatmayan işçilər üzrə əlavə tələblər digər maddələrdə ola bilər.",
+    "4": "Fiziki şəxs işəgötürən olduqda onun tam fəaliyyət qabiliyyəti ayrıca şərtdir."
+  },
+  "44": {
+    "1": "Kağız forma seçməzdən əvvəl işə qəbulun 7-ci maddənin 2-1-ci hissəsinə aid olub-olmadığını müəyyən edin. Həmin istisnadan kənarda elektron forma tətbiq edilir.",
+    "2": "Əlavədəki nümunəvi formadan istifadə tərəflərin razılığına bağlıdır.",
+    "3": "Kağız forma tətbiq olunan hallarda nüsxə sayını, təsdiqi və hər tərəfdə bir nüsxənin qalmasını yoxlayın."
+  },
+  "45": {
+    "1": "Əvvəl müqavilənin müddətli və ya müddətsiz olacağını müəyyən edin. Müddətli müqavilədə razılaşdırılmış müddəti qeyd edin.",
+    "2": "Müddət göstərilmirsə, sənəddə tarix çatışmazlığını müddətli razılaşma kimi şərh etməyin.",
+    "3": "Mövcud müddətsiz müqavilənin müddətli müqavilə ilə əvəz edilməsi birtərəfli qərar kimi rəsmiləşdirilə bilməz.",
+    "4": "İşin daimi xarakteri əvvəlcədən məlumdursa, 47-ci maddədəki istisnaların tətbiqini ayrıca yoxlayın.",
+    "5": "Müddətli müqavilənin fasiləsiz davam etdiyi dövrü izləyin. Hədd beş ilə çatmaq deyil, beş ili keçməkdir."
+  },
+  "51": {
+    "1": "Əvvəl 52-ci maddədəki istisnaları çıxarın, sonra müqavilənin müddətinə görə sınağın maksimumunu müəyyən edin. Altı ayadək müqavilələr üçün hədd iki həftədir.",
+    "2": "Sınağı faktiki iş vaxtına görə izləyin. Müvəqqəti əmək qabiliyyətsizliyi və hissədə göstərilən digər işdə olmama dövrlərini daxil etməyin.",
+    "3": "Müqavilədə sınaq göstərilmirsə, sınağın tətbiq olunduğunu fərz etməyin."
+  },
+  "53": {
+    "1": "Sınaq dövründə xitam üçün son tarixi və üç günlük yazılı xəbərdarlığı ayrıca izləyin. Yazılı bildirişin formasını və tarixini qeyd edin.",
+    "2": "Müddət başa çatır və tərəflərdən heç biri xitam tələb etmirsə, sonrakı qərarı sınaq nəticəsinə görə rəsmiləşdirməyin.",
+    "3": "Sınaq şərtini yazarkən, sınaqda özünü doğrultmama ilə bağlı xitam şərtinin müqavilədə göstərilməsini yoxlayın.",
+    "4": "İşəgötürən qərarını sınaq müddəti ərzində və əsaslandırılmış əmrlə rəsmiləşdirir. Sınağın bitdiyi tarix bu baxımdan vacibdir."
+  },
+  "59": {
+    "1": "Razılığı və rəsmiləşdirməni ayrı yoxlayın. Tərəflər mövcud müqaviləni dəyişə və ya yeni müqavilə bağlaya bilərlər.",
+    "2": "İşçinin üzərinə yeni əmək funksiyası qoyulub-qoyulmadığını müqavilədəki peşə, ixtisas və vəzifə ilə müqayisə edin."
+  },
+  "64": {
+    "1": "Attestasiya sənədlərinin surətinin təqdim edilməsi ayrıca vəzifədir. Bu hissədə müddət təqvim günü deyil, 10 iş günü kimi göstərilir.",
+    "2": "Komissiyanın tərkibi və attestasiya məqsədi əvvəlcədən müəyyən edilməlidir. İş şəraiti, təhlükəsizlik və işin təşkili üzrə göstəriciləri birləşdirin.",
+    "3": "Attestasiyanın konkret prosedurunu tətbiq olunan normativ aktdan yoxlayın. Bu hissə bütün mərhələləri ayrıca sadalamır."
+  }
+}

@@ -247,3 +247,35 @@ dialog::backdrop { background: #101a15a6; }
 :root[data-motion='reduced'] *, :root[data-motion='reduced'] *::before, :root[data-motion='reduced'] *::after {
   animation: none !important; transition: none !important; scroll-behavior: auto !important;
 }
+
+.catalog-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; }
+.catalog-controls label { display: grid; gap: 4px; font-size: .875rem; font-weight: 650; }
+.catalog-tree, .article-results { display: grid; gap: 16px; }
+.catalog-tree:has(.tree-section) .catalog-no-results,
+.article-results:has(section) > .empty { display: none; }
+.tree-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; }
+.tree-chapter { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px 12px; border-top: 1px solid var(--border); }
+.tree-chapter summary, .legal-reader summary { min-height: 44px; padding-block: 10px; color: var(--accent); overflow-wrap: anywhere; }
+.group-check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .8125rem; color: var(--muted); cursor: pointer; }
+.group-check input, .article-checks input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.article-checks { display: grid; gap: 2px; padding-inline-start: 10px; }
+.article-checks li { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.article-checks label { display: flex; gap: 8px; align-items: center; min-height: 44px; padding-block: 6px; font-size: .875rem; cursor: pointer; overflow-wrap: anywhere; }
+.article-checks a { display: grid; place-items: center; width: 44px; min-height: 44px; color: var(--accent); flex: none; }
+.article-results .badge { flex: none; }
+.legal-reader { width: min(100%, 78ch); max-width: none; }
+.legal-reader > * { min-width: 0; }
+.legal-block { overflow-wrap: anywhere; line-height: 1.68; scroll-margin-top: 16px; }
+.legal-block + .legal-block, .legal-heading { margin-top: 12px; }
+.legal-block a[href], .legal-heading a[href] { color: var(--accent); text-decoration: underline; }
+.legal-block s, .legal-block del, .legal-heading s, .legal-heading del { color: var(--muted); }
+.legal-block table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.legal-block :is(td, th) { border: 1px solid var(--border); padding: 8px; }
+.teacher-note h3 { margin-top: 12px; }
+@media (max-width: 559px) {
+  .catalog-controls { grid-template-columns: 1fr; }
+  .tree-chapter { position: relative; display: block; }
+  .tree-chapter summary { padding-inline-end: 98px; }
+  .tree-chapter > .group-check { position: absolute; top: 0; right: 0; }
+  .article-results .badge { white-space: normal; flex: 0 1 auto; }
+}

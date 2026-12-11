@@ -8,7 +8,10 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "content:import": "node scripts/content.mjs import",
+    "content:validate": "node scripts/content.mjs validate",
+    "content:diff": "node scripts/content.mjs diff"
   },
   "dependencies": {
     "lucide-react": "^1.90.0",
@@ -24,6 +27,8 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
+    "parse5": "^8.1.1",
+    "playwright": "^1.66.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",

@@ -9,3 +9,5 @@
 - TypeScript strict rejimini qoruyun. Dəyişiklikdən sonra lint, typecheck və build işlədin.
 - Məxfi məlumatları repository-yə əlavə etməyin.
 - Yalnız cari mərhələnin təsdiqlənmiş işlərini icra edin.
+
+- Hüquqi faylları rəsmi sənədlə müqayisə edin. Dəyişmiş redaksiyaya aid izahları ayrıca yoxlayın. Import nəticəsi təsdiqdən sonra yayımlanır.
